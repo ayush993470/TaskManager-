@@ -8,8 +8,9 @@ from .models import Task
 def task_list(request):
     if request.method == 'POST':
         title = request.POST.get('title')
+        priority = request.POST.get('priority')
         if title:
-            Task.objects.create(title=title, user=request.user)
+            Task.objects.create(title=title, user=request.user, priority=priority)
             return redirect('task_list')
     tasks = Task.objects.filter(user=request.user)
     return render(request, 'task_list.html', {'tasks': tasks})            
